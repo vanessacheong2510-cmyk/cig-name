@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CIG — an adult-oriented tobacco information website.">
+  <title>CIG. | Tobacco Information</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="site">
+    <header class="site-header" id="top">
+      <nav class="wrap nav" aria-label="Main navigation">
+        <a class="logo" href="#top" aria-label="CIG home">CIG<span>.</span></a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+        <div class="nav-links" id="navLinks">
+          <a href="#top">Home</a>
+          <a href="#information">Information</a>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <span class="adult-tag">Adults only</span>
+      </nav>
+    </header>
+    <main>
+      <section class="wrap hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow">Independent information / Tobacco</div>
+          <h1 id="hero-title">Tobacco.<br><em>In focus.</em></h1>
+          <p class="intro">A reference for adults to understand cigarettes, nicotine, tobacco packaging and the health risks associated with smoking.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#information">Explore information</a>
+            <a class="btn secondary" href="#about">About CIG.</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-type"><strong>CIG.</strong><small>TOBACCO INFORMATION</small></div>
+          <span class="art-index">01 / INFORMATION EDITION</span>
+        </div>
+      </section>
+      <aside class="notice" aria-label="Health warning">
+        <div class="wrap"><strong>Health warning</strong><p>Smoking causes serious disease. Nicotine is addictive. There is no safe level of tobacco smoke exposure.</p></div>
+      </aside>
+      <section class="wrap content" id="information">
+        <div class="section-head">
+          <div><div class="eyebrow">01 / The basics</div><h2>Understand tobacco.</h2></div>
+          <p>Explore the essential facts behind cigarettes and their effects on health.</p>
+        </div>
+        <div class="cards">
+          <article class="info-card"><span class="number">01 / TOBACCO</span><h3>Cigarettes</h3><p>Cigarettes contain tobacco that is burned to produce smoke. The smoke contains toxic chemicals that can damage the body.</p></article>
+          <article class="info-card"><span class="number">02 / NICOTINE</span><h3>Dependence</h3><p>Nicotine is an addictive substance. Regular exposure can lead to dependence, cravings and withdrawal symptoms.</p></article>
+          <article class="info-card"><span class="number">03 / PACKAGING</span><h3>Health warnings</h3><p>Health warnings communicate tobacco-related risks. Packaging design or terms such as light and mild do not make cigarettes safe.</p></article>
+        </div>
+      </section>
+      <section class="about content" id="about">
+        <div class="wrap about-grid">
+          <div><div class="eyebrow">02 / About</div><h2>Information,<br>not promotion.</h2></div>
+          <div><p>CIG. is a fictional website concept focused on adult tobacco education. This prototype does not sell tobacco products or accept payments.</p><p>For further information about smoking, its health effects and quitting, consult a qualified healthcare professional or visit <a href="https://www.who.int/health-topics/tobacco" class="resource-link">the World Health Organization</a>.</p></div>
+        </div>
+      </section>
+      <section class="wrap content faq" id="faq">
+        <div class="eyebrow">03 / Frequently asked questions</div><h2>Questions &amp; answers.</h2>
+        <details><summary>Does this website sell cigarettes?</summary><p>No. CIG. is an informational website prototype, not an online shop.</p></details>
+        <details><summary>Are light cigarettes safer?</summary><p>No. Light or mild cigarettes are not a safe alternative to other cigarettes.</p></details>
+        <details><summary>Where can I get help to quit smoking?</summary><p>A healthcare professional or local smoking cessation service can provide support and discuss evidence-based treatment options.</p></details>
+      </section>
+    </main>
+    <footer><div class="wrap foot-row"><a class="logo" href="#top">CIG<span>.</span></a><p>&copy; <span id="year">2026</span> CIG. / Educational website concept.</p><a href="#top" class="back-to-top">Back to top ↑</a></div></footer>
+  </div>
+  <div id="blocked" class="blocked"><div><div class="logo">CIG<span>.</span></div><h2>Adult access only.</h2><p>This website is intended for adults.</p><a class="btn secondary" href="https://www.who.int/health-topics/tobacco">Public health information</a></div></div>
+  <dialog id="ageDialog" aria-labelledby="ageTitle" aria-describedby="ageText">
+    <div class="eyebrow">Before you enter</div>
+    <h2 id="ageTitle">Are you an adult?</h2>
+    <p id="ageText">This site discusses tobacco and nicotine. Please confirm that you are an adult to continue.</p>
+    <div class="hero-actions"><button class="btn" id="ageYes" type="button">Yes, I am an adult</button><button class="btn secondary" id="ageNo" type="button">No, exit</button></div>
+  </dialog>
+  <script>
+    const menu = document.getElementById('menuToggle');
+    const nav = document.getElementById('navLinks');
+    menu.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menu.setAttribute('aria-expanded', String(open));
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menu.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const dialog = document.getElementById('ageDialog');
+    const site = document.getElementById('site');
+    const blocked = document.getElementById('blocked');
+    let confirmed = false;
+    try { confirmed = sessionStorage.getItem('cigAdultConfirmed') === 'yes'; } catch (error) { /* Storage may be unavailable for local files. */ }
+    if (!confirmed && typeof dialog.showModal === 'function') dialog.showModal();
+    document.getElementById('ageYes').addEventListener('click', () => {
+      try { sessionStorage.setItem('cigAdultConfirmed', 'yes'); } catch (error) { /* Continue without storage. */ }
+      dialog.close();
+    });
+    function denyAccess() { site.hidden = true; blocked.style.display = 'grid'; dialog.close(); }
+    document.getElementById('ageNo').addEventListener('click', denyAccess);
+    dialog.addEventListener('cancel', event => { event.preventDefault(); denyAccess(); });
+  </script>
+</body>
+</html>
